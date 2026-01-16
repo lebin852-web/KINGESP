@@ -1,0 +1,29 @@
+local players = game:GetService("Players")
+local lp = players.LocalPlayer
+local run = game:GetService("RunService")
+for i,v in pairs(players:GetPlayers()) do
+    if v ~= lp then
+        local h = v.Character and v.Character:FindFirstChild("HumanoidRootPart")
+        if h then
+            local b = Instance.new("BoxHandleAdornment")
+            b.Size = Vector3.new(4,6,2)
+            b.Color3 = Color3.new(1,0,0)
+            b.Adornee = h
+            b.AlwaysOnTop = true
+            b.ZIndex = 10
+            b.Parent = h
+            local c = Instance.new("LineHandleAdornment")
+            c.Color3 = Color3.new(1,0,0)
+            c.Thickness = 0.2
+            c.ZIndex = 5
+            c.Adornee = workspace.CurrentCamera
+            c.Parent = workspace.CurrentCamera
+            run.RenderStepped:Connect(function()
+                if h and lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") then
+                    c.From = lp.Character.HumanoidRootPart.Position
+                    c.To = h.Position
+                end
+            end)
+        end
+    end
+end
